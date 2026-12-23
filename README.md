@@ -42,3 +42,12 @@ Every day checks its results and prints the time per part. The expected results 
 own input the time is still shown.
 
 The puzzle input is downloaded once and stored next to the solution. It is not part of the repository.
+
+## Contributing
+
+This repository only exists to measure rusby, so it is unlikely that I accept contributions. Faster solutions would
+defeat the purpose.
+
+## License
+
+[MIT](LICENSE)
