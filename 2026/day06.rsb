@@ -1,0 +1,84 @@
+class Day06 < Helper
+  def self.generate_graph
+    graph = {}
+    file.lines.each do |line|
+      from, tos = line.split('-')
+      tos = tos.split(',')
+
+      graph[from] ||= []
+      tos.each do |to|
+        graph[from] |= [to]
+        graph[to] ||= []
+        graph[to] |= [from]
+      end
+    end
+    Graph.new(graph)
+  end
+
+  def self.part1
+    graph = generate_graph
+    dists = graph.all_distances
+    dists.keys.min_by { dists[_1].values.sum }.to_i
+  end
+
+  def self.part2
+    graph = generate_graph
+    if test?
+      pos_name = {
+        Vector.new(11, 20) => '1',
+        Vector.new(10, 22) => '2',
+        Vector.new(12, 20) => '3',
+      }
+      name_pos = pos_name.invert
+    else
+      pos_name = {
+        Vector.new(47, 30) => '1',
+        Vector.new(29, 59) => '2',
+        Vector.new(56, 35) => '3',
+      }
+      name_pos = pos_name.invert
+    end
+
+    nodes   = graph.graph.keys - name_pos.keys
+    dists   = graph.all_distances
+    anchors = name_pos.dup
+
+    while nodes.present? do
+      nodes.any? do |check_node|
+        options = []
+        graph.graph[check_node].each do |neighbour|
+          next if !name_pos[neighbour]
+
+          DIRS_PLUS.each do |dir|
+            free_spot = name_pos[neighbour] + dir
+            next if pos_name[free_spot]
+            next if anchors.any? { |name, pos| pos.manhattan(free_spot) != dists[check_node][name] }
+
+            consistent = graph.graph[check_node].all? do |neighbour|
+              next true if !name_pos[neighbour]
+              next false if name_pos[neighbour].manhattan(free_spot) != 1
+              next true
+            end
+            next if !consistent
+
+            options |= [free_spot]
+          end
+        end
+
+        next if options.size != 1
+
+        nodes -= [check_node]
+        name_pos[check_node] = options.first
+        pos_name[options.first] = check_node
+
+        true
+      end
+    end
+
+    target = test? ? '7' : '2026'
+    name_pos[target].to_s.sub('_', ',')
+  end
+end
+
+test Day06.part1 == 1330
+test Day06.part2 == '35,54'

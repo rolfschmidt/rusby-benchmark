@@ -1,0 +1,31 @@
+class Day02 < Helper
+  def self.text
+    'roygbv'
+  end
+
+  def self.dist(pos, nc)
+    steps = 1
+    loop do
+      break if text[(pos + steps) % text.size] == nc
+
+      steps += 1
+    end
+    steps
+  end
+
+  def self.part1(input: file)
+    pos = 0
+    input.chars.each do |nc|
+      pos += dist(pos, nc)
+    end
+    pos
+  end
+
+  def self.part2(input: file)
+    input = input.chars.sort_by {|nc| -dist(0, nc) }
+    part1(input: input.join)
+  end
+end
+
+test Day02.part1 == 3790
+test Day02.part2 == 6409 # 6403 1606 6408

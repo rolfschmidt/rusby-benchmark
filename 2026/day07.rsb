@@ -1,0 +1,98 @@
+class Day07 < Helper
+  def self.part1
+    result = {}
+
+    queue = file.lines
+    while queue.present?
+      line = queue.shift
+
+      if line.include?('at')
+        result[line.words[0]] = line.ints.to_vec
+        next
+      elsif line.include?('from')
+        words = line.words
+        add = line.ints.to_vec
+        to = words[0]
+        from = words[-1]
+
+        if result[from]
+          result[to] = result[from] + add
+          next
+        end
+      elsif line.include?('between')
+        words = line.words
+
+        to = words[0]
+        b1 = words[-1]
+        b2 = words[-3]
+
+        if result[b1] && result[b2]
+          result[to] = result[b1].middle(result[b2])
+          next
+        end
+      end
+
+      break if result['SHOVEL']
+
+      queue << line
+    end
+
+    result['SHOVEL'].to_a.map(&:to_i).join(',')
+  end
+
+  def self.part2
+    solver = Z3::Solver.new
+
+    file.lines.each do |line|
+      if line.include?('at')
+        var_name = line.words[0]
+
+        vx = Z3.Real("#{var_name}_x")
+        vy = Z3.Real("#{var_name}_y")
+
+        solver.assert(vx == line.ints[0])
+        solver.assert(vy == line.ints[1])
+      elsif line.include?('from')
+        words = line.words
+        add = line.ints.to_vec
+        to = words[0]
+        from = words[-1]
+
+        tox = Z3.Real("#{to}_x")
+        toy = Z3.Real("#{to}_y")
+        fromx = Z3.Real("#{from}_x")
+        fromy = Z3.Real("#{from}_y")
+
+        solver.assert(tox == fromx + line.ints[0])
+        solver.assert(toy == fromy + line.ints[1])
+      elsif line.include?('between')
+        words = line.words
+
+        to = words[0]
+        b1 = words[-1]
+        b2 = words[-3]
+
+        tox = Z3.Real("#{to}_x")
+        toy = Z3.Real("#{to}_y")
+        b1x = Z3.Real("#{b1}_x")
+        b1y = Z3.Real("#{b1}_y")
+        b2x = Z3.Real("#{b2}_x")
+        b2y = Z3.Real("#{b2}_y")
+
+        # Vector.middle -> [(self.x + v.x) / 2.0, (self.y + v.y) / 2.0].to_vec
+        solver.assert(tox == (b1x + b2x) / 2)
+        solver.assert(toy == (b1y + b2y) / 2)
+      end
+    end
+
+    raise if !solver.satisfiable?
+
+    tx = Z3.Real("X_x")
+    ty = Z3.Real("X_y")
+
+    "#{solver.model[tx]},#{solver.model[ty]}"
+  end
+end
+
+test Day07.part1 == '13048,18671'
+test Day07.part2 == '13565,13915'

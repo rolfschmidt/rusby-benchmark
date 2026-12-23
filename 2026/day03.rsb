@@ -1,0 +1,17 @@
+class Day03 < Helper
+  def self.trees
+    file.to_map.select_value('#')
+  end
+
+  def self.part1
+    trees.squares.count
+  end
+
+  # gave up, props to AI
+  def self.part2
+    trees.squares(rotate: true).count
+  end
+end
+
+test Day03.part1 == 349
+test Day03.part2 == 1862

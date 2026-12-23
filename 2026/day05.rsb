@@ -1,0 +1,61 @@
+class Day05 < Helper
+  def self.instructions
+    @instructions ||= file.split('] [').join(' ')[1...-1].split(' ')
+  end
+
+  def self.numbers
+    result = Set.new
+    queue = [{ value: 0, presses: 1 }]
+    while queue.size > 0 do
+      row = queue.shift
+
+      instructions.each do |op|
+        value = row[:value]
+
+        if op.is_number?
+          if value == 0
+            value = op.to_i
+          else
+            value = "#{value}#{op}".to_i
+          end
+        elsif op.starts_with?('*')
+          value *= op[1..].to_i
+        elsif op.include?('/')
+          value = (value / op[1..].to_i).floor
+        elsif op.include?('->')
+          from, to = op.split('->')
+          value = value.to_s.gsub(from, to).to_i
+        elsif op == 'oct'
+          value = value.to_s(8).to_i
+        elsif op == 'bksp'
+          value = (value.to_s[...-1].presence || 0).to_i
+        else
+          raise 'op fail'
+        end
+
+        if value > 9999
+          value = row[:value]
+        end
+
+        next if result.include?(value)
+        result << value
+
+        next if row[:presses] == 3 && !part2?
+        queue << { value: value, presses: row[:presses] + 1}
+      end
+    end
+
+    result.sum
+  end
+
+  def self.part1
+    numbers
+  end
+
+  def self.part2
+    numbers
+  end
+end
+
+test Day05.part1 == 19096
+test Day05.part2 == 40829482

@@ -1,0 +1,93 @@
+class Day10 < Helper
+  def self.part1
+    file.blocks.map do |map|
+      map = map.to_map
+
+      starts = map.select_value('@').keys.sort_by { _1.x }
+      stops = map.select_value('S').keys.sort_by { _1.x }
+
+      counter = 1
+      (0..starts.size - 1).sum do |si|
+        start_pos = starts[si]
+        stop_pos  = stops[si]
+
+        skip_on = -> (map:, pos:, dir:, path:, seen:, data:) do
+          next true if map[pos] == '#'
+          false
+        end
+
+        result = map.shortest_path(start_pos, stop_pos, skip_on: skip_on)
+
+        counter += 1
+        result[0] - 1
+      end
+    end.mul
+  end
+
+  def self.dist(pos_list, dists)
+    pos_list.map do |pos|
+      dists[pos]
+    end.max
+  end
+
+  def self.part2
+    file.blocks.each_with_index.map do |map, mi|
+      map = map.to_map
+
+      starts = map.select_value('@').keys.sort_by { _1.x }
+      stops = map.select_value('S').keys.sort_by { _1.x }
+
+      dists = Parallel.map(map.reject_value('#').keys) do |start_pos|
+        skip_on = -> (map:, pos:, dir:, path:, seen:, data:) do
+          next true if map[pos] == '#'
+          false
+        end
+
+        stop_pos = stops.find { _1.x >= start_pos.x }
+
+        [start_pos, map.shortest_path(start_pos, stop_pos, skip_on: skip_on)[0] - 1]
+      end.to_h
+
+      queue = Heap.new do |a, b|
+        a[0] + a[1] < b[0] + b[1]
+      end
+      queue << [0, dist(starts, dists), starts]
+
+      seen = {}
+      total = 0
+      while queue.present? do
+        row = queue.pop
+
+        next if seen[row[2]] && seen[row[2]] <= row[0]
+        seen[row[2]] = row[0]
+
+        if row[2] == stops
+          total = row[0]
+          break
+        end
+
+        DIRS_PLUS.each do |dir|
+          new_starts = row[2].deep_dup
+
+          moved = false
+          new_starts.each_with_index do |spos, si|
+            next if map[spos + dir] == '#'
+
+            new_starts[si] = spos + dir
+            moved = true
+          end
+          next if !moved
+
+          queue << [row[0] + 1, dist(new_starts, dists), new_starts]
+        end
+      end
+
+      puts "#{mi + 1}/#{file.blocks.count} #{total}"
+
+      total
+    end.mul
+  end
+end
+
+test Day10.part1 == 49312972800
+test Day10.part2 == 1345225728 # 8857501092

@@ -1,0 +1,72 @@
+class Day11 < Helper
+  def self.run_code(start)
+    code = file
+    code = "acc = #{start}\n" + code
+    code += "\nreturn acc"
+    eval code
+  end
+
+  def self.part1
+    run_code(2026)
+  end
+
+  def self.cut(from, to, compare, limit)
+    return [[from, to], nil] if compare.nil?
+
+    if compare == '<'
+      hit  = [from, [to, limit - 1].min]
+      miss = [[from, limit].max, to]
+    else
+      hit  = [[from, limit + 1].max, to]
+      miss = [from, [to, limit].min]
+    end
+
+    [hit, miss].map { |a, b| a <= b ? [a, b] : nil }
+  end
+
+  def self.merge(ranges)
+    changes = Hash.new(0)
+    ranges.each do |from, to, count|
+      changes[from]   += count
+      changes[to + 1] -= count
+    end
+
+    result = []
+    count = 0
+    changes.keys.sort.each_cons(2) do |from, nxt|
+      count += changes[from]
+      result << [from, nxt - 1, count] if count > 0
+    end
+    result
+  end
+
+  # gave up
+  def self.part2
+    ranges = [[-Float::INFINITY, Float::INFINITY, 1]]
+
+    file.lines.each do |line|
+      parts = line.split(' ')
+
+      changed = []
+      ranges.each do |from, to, count|
+        hit, miss = cut(from, to, parts[7], parts[8]&.to_i)
+
+        changed << [*miss, count] if miss
+        next if !hit
+
+        if parts[2] == 'acc'
+          changed << [hit[0] + parts[4].to_i, hit[1] + parts[4].to_i, count]
+        else
+          changed << [parts[2].to_i - hit[1], parts[2].to_i - hit[0], count]
+        end
+      end
+
+      ranges = merge(changed)
+    end
+
+    ranges.find { |from, to, _| from <= 2026 && 2026 <= to }&.last.to_i
+  end
+end
+
+test Day11.part1 == 35083925
+test Day11.part2 == 133742684096692

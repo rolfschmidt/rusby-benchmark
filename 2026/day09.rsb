@@ -1,0 +1,134 @@
+class Day09 < Helper
+  def self.print_value(key)
+    {
+      '|' => 2,
+      '-' => 3,
+      'F' => 5,
+      '7' => 7,
+      'L' => 11,
+      'J' => 13,
+      '#' => 0,
+      '.' => 0,
+    }[key] || 1
+  end
+
+  def self.total(map)
+    map.keys.sum do |pos|
+      (1 + (pos.x * 1000) + (pos.y * 1)) * print_value(map[pos])
+    end
+  end
+
+  def self.directs
+    @directs ||= {
+      'F' => [DIR_DOWN, DIR_RIGHT],
+      'L' => [DIR_UP, DIR_RIGHT],
+      '-' => [DIR_LEFT, DIR_RIGHT],
+      '|' => [DIR_UP, DIR_DOWN],
+      '7' => [DIR_LEFT, DIR_DOWN],
+      'J' => [DIR_UP, DIR_LEFT],
+    }
+  end
+
+  def self.find_direct(map, pos)
+    return if map[pos] != '.'
+
+    directs.each do |char, dirs|
+      next if dirs.any? do |dir|
+        pos_char = map[pos + dir]
+        !directs[pos_char] || directs[pos_char].exclude?(DIRS_OPPOSITE[dir])
+      end
+
+      return char
+    end
+
+    nil
+  end
+
+  def self.connected?(map, pos, dir)
+    directs[map[pos + dir]]&.include?(DIRS_OPPOSITE[dir])
+  end
+
+  def self.open_dirs(map, blocked, pos)
+    DIRS_PLUS.select do |dir|
+      next false if blocked[[pos, dir]]
+
+      map[pos + dir] == '.' || connected?(map, pos, dir)
+    end
+  end
+
+  def self.other_end(map, pos)
+    dirs = DIRS_PLUS.select { |dir| connected?(map, pos, dir) }
+    return if dirs.size != 1
+
+    dir = dirs.first
+    pos += dir
+    while map[pos] != '.'
+      dir = (directs[map[pos]] - [DIRS_OPPOSITE[dir]]).first
+      pos += dir
+    end
+
+    pos
+  end
+
+  def self.part1
+    map = file.to_map
+
+    check = map.select_value('.').keys.to_set
+    while_stable do
+      check.clone.each do |pos|
+        char = find_direct(map, pos)
+
+        dirs = open_dirs(map, {}, pos)
+        char ||= directs.keys.find { |key| (directs[key] - dirs).blank? } if dirs.size == 2
+        next if !char
+
+        map[pos] = char
+        check.delete(pos)
+        stable
+      end
+    end
+
+    total(map)
+  end
+
+  # gave up
+  def self.part2
+    map = file.to_map
+    blocked = {}
+
+    while_stable do
+      damaged = map.select_value('.').keys
+
+      damaged.each do |pos|
+        char = find_direct(map, pos)
+
+        dirs = open_dirs(map, blocked, pos)
+        char ||= directs.keys.find { |key| (directs[key] - dirs).blank? } if dirs.size == 2
+        next if !char
+
+        map[pos] = char
+        stable
+      end
+
+      damaged = map.select_value('.').keys
+      next if damaged.size == 2
+
+      damaged.each do |pos|
+        other = other_end(map, pos)
+        next if !other
+
+        dir = other - pos
+        next if DIRS_PLUS.exclude?(dir) || blocked[[pos, dir]]
+
+        blocked[[pos, dir]] = true
+        blocked[[other, DIRS_OPPOSITE[dir]]] = true
+        stable
+      end
+    end
+
+    total(map)
+  end
+end
+
+test Day09.part1 == 8126432078
+test Day09.part2 == 8780638291

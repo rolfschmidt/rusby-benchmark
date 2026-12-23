@@ -2,9 +2,9 @@
 
 [Advent of Code](https://adventofcode.com) solved with [rusby](https://github.com/rolfschmidt/rusby).
 
-| Year | ⭐ | Language |
+| Year | Days | Language |
 |:----:|:--:|:--------:|
-| [2026](2026) | 0/12 | rusby |
+| [2026](2026) | 12/12 | rusby |
 
 ## Purpose
 
@@ -13,6 +13,9 @@
 
 To keep the comparison fair, a port uses the same algorithm and nearly the same syntax as the Ruby version. No
 optimizing inside the solutions. If rusby is too slow, rusby gets faster, not the solution.
+
+The days were created with `rusby convert`, which keeps the solution code and only rewrites the RSpec blocks. Day 7
+part 2 does not run yet, because rusby has no Z3.
 
 ## Run
 
