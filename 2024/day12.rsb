@@ -1,0 +1,27 @@
+class Day12 < Helper
+  def self.part1(part2 = false)
+    map   = file.to_map
+    areas = map.flood_areas
+
+    result = 0
+    areas.each do |area|
+      edges = map.area_edges(area)
+
+      if part2
+        sides = map.area_sides(edges)
+        result += area.count * sides.count
+      else
+        result += area.count * edges.count
+      end
+    end
+
+    result
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day12.part1 == 1381056
+test Day12.part2 == 834828 # 828594 839063

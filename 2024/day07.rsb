@@ -1,0 +1,25 @@
+class Day07 < Helper
+  def self.calc(nums, value = 0, result, part2)
+    return value == result if nums.blank?
+
+    new = nums.shift
+    return calc(nums.dup, value + new, result, part2) || calc(nums.dup, (value || 1) * new, result, part2) || calc(nums.dup, (value == 0 ? new : "#{value}#{new}".to_i), result, part2) if part2
+    return calc(nums.dup, value + new, result, part2) || calc(nums.dup, (value || 1) * new, result, part2)
+  end
+
+  def self.part1(part2 = false)
+    file.lines.map(&:ints).sum do |nums|
+      result = nums.shift
+      next 0 if !calc(nums.dup, 0, result, part2)
+
+      result
+    end
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day07.part1 == 20281182715321
+test Day07.part2 == 159490400628354

@@ -1,0 +1,28 @@
+class Day04 < Helper
+  def self.part1
+    map    = file.to_map
+    result = 0
+    while_stable do
+      map.select_value('@').keys.each do |pos|
+        neighbours = DIRS_ALL.count do |dir|
+          map[pos + dir] == '@'
+        end
+
+        next if neighbours >= 4
+
+        result += 1
+        map.delete(pos)
+        stable if part2?
+      end
+    end
+
+    result
+  end
+
+  def self.part2
+    part1
+  end
+end
+
+test Day04.part1 == 3053
+test Day04.part2 == 8899

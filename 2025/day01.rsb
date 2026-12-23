@@ -1,0 +1,26 @@
+class Day01 < Helper
+  def self.part1(position: 50, total: 0)
+    file.lines.each do |value|
+      op_add    = value[0] == 'R' ? :+ : :-
+      steps     = part2? ? value[1..].to_i : 1
+      step_size = part2? ? 1 : value[1..].to_i
+
+      steps.times do
+        position = position.send(op_add, step_size) % 100
+
+        if position == 0
+          total += 1
+        end
+      end
+    end
+
+    total
+  end
+
+  def self.part2
+    part1
+  end
+end
+
+test Day01.part1 == 1011
+test Day01.part2 == 5937

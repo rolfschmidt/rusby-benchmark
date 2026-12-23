@@ -1,0 +1,20 @@
+class Day01 < Helper
+  def self.part1(part2 = false)
+    al, bl = file.ints.each_slice(2).to_a.transpose.map(&:sort)
+
+    return al.sum do |a|
+      a * bl.count(a)
+    end if part2
+
+    return al.map.with_index do |a, ai|
+      (a - bl[ai]).abs
+    end.sum
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day01.part1 == 1258579
+test Day01.part2 == 23981443

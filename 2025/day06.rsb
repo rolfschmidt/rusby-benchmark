@@ -1,0 +1,24 @@
+class Day06 < Helper
+  def self.part1
+    file.lines.map { _1.scan(/\+|\*|-?\d+/) }.transpose.sum do |line|
+      op = line.pop
+      line.ints.reduce(op)
+    end
+  end
+
+  def self.part2
+    grid      = file.lines.map(&:chars)
+    grid_size = grid.map(&:size).max
+    grid.map! do |row|
+      row + Array.new(grid_size - row.size, ' ')
+    end
+
+    grid.transpose.map(&:join).map(&:strip).to_lines.blocks.sum do |block|
+      op = block.include?('*') ? '*' : '+'
+      block.ints.reduce(op)
+    end
+  end
+end
+
+test Day06.part1 == 6295830249262
+test Day06.part2 == 9194682052782

@@ -1,0 +1,20 @@
+class Day02 < Helper
+  def self.part1
+    Parallel.map(file.split(',')) do |value|
+      value.dash_pair.to_range.select do |num|
+        num.to_s.halve.same?
+      end.sum
+    end.sum
+  end
+
+  def self.part2
+    Parallel.map(file.split(',')) do |value|
+      value.dash_pair.to_range.map(&:to_s).select do |chain|
+        chain.sequences(count: 1).present?
+      end.ints.sum
+    end.sum
+  end
+end
+
+test Day02.part1 == 28846518423
+test Day02.part2 == 31578210022

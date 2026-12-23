@@ -1,0 +1,22 @@
+class Day03 < Helper
+  def self.part1(part2 = false)
+    on = true
+    file.scan(/(do\(\)|don\'t\(\)|mul\((-?\d+),(-?\d+)\))/).sum do |match|
+      if match[0].include?('do()')
+        on = true
+      elsif match[0].include?('don\'t')
+        on = false
+      elsif match[0].include?('mul') && (!part2 || (part2 && on))
+        next match[1..].ints.mul
+      end
+      0
+    end
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day03.part1 == 170807108
+test Day03.part2 == 74838033

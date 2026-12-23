@@ -1,0 +1,16 @@
+class Day03 < Helper
+  def self.part1
+    file.lines.sum do |line|
+      line.chars.ints.highest_number(2).join.to_i
+    end
+  end
+
+  def self.part2
+    file.lines.sum do |line|
+      nums = line.chars.ints.highest_number(12).join.to_i
+    end
+  end
+end
+
+test Day03.part1 == 17330
+test Day03.part2 == 171518260283767
