@@ -38,6 +38,16 @@ rusby 2026/day01   # one day
 rusby 2026         # all days of a year
 ```
 
+Time every part and compare it with Ruby, takes about a minute per run:
+
+```bash
+./bench.sh      # best of two runs
+./bench.sh 1    # one run
+```
+
+Only rusby runs. The times of Ruby are saved in `ruby-4.0.10.csv`, they only have to be measured again for a new Ruby
+version. The script also lists the parts in which Ruby is still faster.
+
 Every day checks its results and prints the time per part. The expected results belong to my puzzle input, with your
 own input the time is still shown.
 
