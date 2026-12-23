@@ -1,26 +1,32 @@
-# Advent of Prompt
+# rusby-benchmark
 
-[Advent of Code](https://adventofcode.com) solved with [rusby](https://github.com/rolfschmidt/rusby).
+The benchmark for [rusby](https://github.com/rolfschmidt/rusby), a Ruby-like scripting language for
+[Advent of Code](https://adventofcode.com). It runs real puzzle solutions and compares them with Ruby.
 
-| Year | Days | Language |
-|:----:|:--:|:--------:|
-| [2026](2026) | 12/12 | rusby |
-| [2025](2025) | 12/12 | rusby |
-| [2024](2024) | 25/25 | rusby |
-| [2023](2023) | 25/25 | rusby |
-| [2022](2022) | 25/25 | rusby |
-| [2019](2019) | 16/25 | rusby |
-| [2018](2018) | 14/25 | rusby |
-| [2017](2017) | 25/25 | rusby |
-| [2015](2015) | 25/25 | rusby |
+The results per year are in the [README of rusby](https://github.com/rolfschmidt/rusby#benchmark).
 
-## Purpose
+## Content
 
-The years compare rusby with Ruby. The solutions are ports of
-[advent-of-code](https://github.com/rolfschmidt/advent-of-code).
+The solutions are ports of the Ruby solutions in [advent-of-code](https://github.com/rolfschmidt/advent-of-code).
 
-To keep the comparison fair, a port uses the same algorithm and nearly the same syntax as the Ruby version. No
-optimizing inside the solutions. If rusby is too slow, rusby gets faster, not the solution.
+| Year | Days |
+|:----:|:----:|
+| [2026](2026) | 12/12 |
+| [2025](2025) | 12/12 |
+| [2024](2024) | 25/25 |
+| [2023](2023) | 25/25 |
+| [2022](2022) | 25/25 |
+| [2019](2019) | 16/25 |
+| [2018](2018) | 14/25 |
+| [2017](2017) | 25/25 |
+| [2015](2015) | 25/25 |
+
+## Rules
+
+- A port uses the same algorithm and nearly the same syntax as the Ruby version.
+- Solutions are not optimized. If rusby is too slow, rusby gets faster, not the solution.
+- Compared is the latest stable Ruby.
+- Every part runs on its own, parts that take longer than a minute are left out.
 
 The days were created with `rusby convert`, which keeps the solution code and only rewrites the RSpec blocks.
 
@@ -29,26 +35,10 @@ The days were created with `rusby convert`, which keeps the solution code and on
 ```bash
 export AOC_SESSION="your browser session token"
 rusby 2026/day01   # one day
-rusby 2026             # all days
+rusby 2026         # all days of a year
 ```
+
+Every day checks its results and prints the time per part. The expected results belong to my puzzle input, with your
+own input the time is still shown.
 
 The puzzle input is downloaded once and stored next to the solution. It is not part of the repository.
-
-## Structure
-
-| Path | Content |
-| --- | --- |
-| `2026/day00.rsb` | Template for a new day |
-| `2026/day01.rsb` | Solution and tests of a day |
-| `helper.rsb` | Own extensions for all years |
-
-## Bash alias
-
-Run these inside a year folder. `aop 01` runs a day again on every change, `aop-new 01` creates it.
-
-```bash
-npm install -g nodemon
-
-alias aop='f() { nodemon -q -e rsb -x "rusby day${1}.rsb"; }; f'
-alias aop-new='f() { [ -e "day${1}.rsb" ] || sed "s/Day00/Day${1}/g" day00.rsb > "day${1}.rsb"; }; f'
-```
