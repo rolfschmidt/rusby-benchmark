@@ -5,13 +5,13 @@
 | Year | Days | Language |
 |:----:|:--:|:--------:|
 | [2026](2026) | 12/12 | rusby |
-| [2025](2025) | 11/12 | rusby |
+| [2025](2025) | 12/12 | rusby |
 | [2024](2024) | 25/25 | rusby |
 
 ## Purpose
 
-2026 is the comparison between rusby and Ruby. The solutions are ports of
-[advent-of-code/2026](https://github.com/rolfschmidt/advent-of-code/tree/main/2026/spec).
+The years compare rusby with Ruby. The solutions are ports of
+[advent-of-code](https://github.com/rolfschmidt/advent-of-code).
 
 To keep the comparison fair, a port uses the same algorithm and nearly the same syntax as the Ruby version. No
 optimizing inside the solutions. If rusby is too slow, rusby gets faster, not the solution.
