@@ -26,9 +26,38 @@ The solutions are ports of the Ruby solutions in [advent-of-code](https://github
 - A port uses the same algorithm and nearly the same syntax as the Ruby version.
 - Solutions are not optimized. If rusby is too slow, rusby gets faster, not the solution.
 - Compared is the latest stable Ruby.
-- Every part runs on its own, parts that take longer than a minute are left out.
+- Parts that take longer than a minute in Ruby are left out.
 
 The days were created with `rusby convert`, which keeps the solution code and only rewrites the RSpec blocks.
+
+## How it is measured
+
+```bash
+./bench.sh      # rusby, up to 10 seconds per part, about 4 minutes
+./bench.sh 60   # rusby, up to a minute per part
+```
+
+It prints the table for the README of rusby and lists the parts in which Ruby is still faster.
+
+- Every part runs on its own in a new process. Part 2 cannot use what part 1 has cached.
+- A part runs up to ten times, as long as all its runs fit into the given time. Long parts run less often, a run that takes
+  more than a minute is stopped.
+- The best run counts. Everything else on the machine can only make a run slower, never faster. The script also shows how much
+  the runs differ, more than 10 % means that something else was running.
+- Only a quarter of the processors is used at the same time, otherwise the parts slow each other down.
+- Only the solution is timed, not the start of the program. This is why it does not use a tool like `hyperfine`: Ruby needs
+  about 0.2 seconds to load its gems and rusby 0.003 seconds, that would decide all the short parts.
+- The times of Ruby are saved in `ruby-4.0.10.csv` and do not have to be measured again. For a new version of Ruby or another
+  computer: `./bench.sh ruby 60`, it takes about 20 minutes and needs
+  [advent-of-code](https://github.com/rolfschmidt/advent-of-code) next to this folder.
+
+Tools for the work on rusby:
+
+| Script | Purpose |
+| --- | --- |
+| `tools/profile.sh` | Shows in which functions the time is spent, over all days or some |
+| `tools/compare.sh OLD NEW` | Compares two versions of rusby directly |
+| `tools/micro.sh` | Basic operations in nanoseconds, against Ruby with and without its JIT |
 
 ## Run
 
@@ -38,15 +67,6 @@ rusby 2026/day01   # one day
 rusby 2026         # all days of a year
 ```
 
-Time every part and compare it with Ruby, takes about a minute per run:
-
-```bash
-./bench.sh      # best of two runs
-./bench.sh 1    # one run
-```
-
-Only rusby runs. The times of Ruby are saved in `ruby-4.0.10.csv`, they only have to be measured again for a new Ruby
-version. The script also lists the parts in which Ruby is still faster.
 
 Every day checks its results and prints the time per part. The expected results belong to my puzzle input, with your
 own input the time is still shown.
