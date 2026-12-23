@@ -20,7 +20,7 @@ The days were created with `rusby convert`, which keeps the solution code and on
 
 ```bash
 export AOC_SESSION="your browser session token"
-rusby 2026/day01.rsb   # one day
+rusby 2026/day01   # one day
 rusby 2026             # all days
 ```
 
