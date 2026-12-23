@@ -21,7 +21,8 @@ part 2 does not run yet, because rusby has no Z3.
 
 ```bash
 export AOC_SESSION="your browser session token"
-rusby 2026/day01.rsb
+rusby 2026/day01.rsb   # one day
+rusby 2026             # all days
 ```
 
 The puzzle input is downloaded once and stored next to the solution. It is not part of the repository.
