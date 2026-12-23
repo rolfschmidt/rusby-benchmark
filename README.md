@@ -14,8 +14,7 @@
 To keep the comparison fair, a port uses the same algorithm and nearly the same syntax as the Ruby version. No
 optimizing inside the solutions. If rusby is too slow, rusby gets faster, not the solution.
 
-The days were created with `rusby convert`, which keeps the solution code and only rewrites the RSpec blocks. Day 7
-part 2 does not run yet, because rusby has no Z3.
+The days were created with `rusby convert`, which keeps the solution code and only rewrites the RSpec blocks.
 
 ## Run
 
