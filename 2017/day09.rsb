@@ -1,0 +1,39 @@
+class Day09 < Helper
+  def self.part1(part2 = false)
+    level = 0
+    groups = 0
+    prog = file.split('')
+    i = 0
+    skip = false
+    garbage = 0
+    while i < prog.size
+      c = prog[i]
+
+      if c == "!"
+        i += 1
+      elsif c == ">"
+        skip = false
+      elsif skip
+        garbage += 1
+      elsif c == "{"
+        level += 1
+        groups += level * 1
+      elsif c == "}"
+        level -= 1
+      elsif c == "<"
+        skip = true
+      end
+
+      i += 1
+    end
+    return garbage if part2
+    groups
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day09.part1 == 7616
+test Day09.part2 == 3838

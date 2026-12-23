@@ -1,0 +1,21 @@
+class Day01 < Helper
+  def self.part1
+    file.split("\n").ints.sum
+  end
+
+  def self.part2
+    seen = Set.new
+    result = 0
+    loop do
+      file.split("\n").ints.each do |num|
+        result += num
+        return result if seen.include?(result)
+
+        seen << result
+      end
+    end
+  end
+end
+
+test Day01.part1 == 484
+test Day01.part2 == 367

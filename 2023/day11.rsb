@@ -1,0 +1,26 @@
+class Day11 < Helper
+  def self.part1(part2 = false)
+    map       = file.to_2d
+    locations = map.select_vec('#')
+
+    ydot = map.keys.select {|i| map[i].exclude?('#') }
+    map  = map.transpose
+    xdot = map.keys.select {|i| map[i].exclude?('#') }
+
+    locations.each do |location|
+      location.x += xdot.count{|x| x < location.x } * (part2 ? 1000000 - 1 : 1)
+      location.y += ydot.count{|y| y < location.y } * (part2 ? 1000000 - 1 : 1)
+    end
+
+    locations.combination(2).sum do |a, b|
+      a.manhattan(b)
+    end
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day11.part1 == 10494813
+test Day11.part2 == 840988812853

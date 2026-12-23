@@ -1,0 +1,35 @@
+class Day20 < Helper
+  def self.part1
+    target = file.to_i
+    size   = target / 10
+
+    counts = Array.new(size, 10)
+    (2..size).each do |nn|
+      (nn..size - 1).step(nn).each do |ii|
+        counts[ii] += 10 * nn
+      end
+    end
+
+    return counts.index { _1 >= target }
+  end
+
+  def self.part2
+    target = file.to_i
+    size   = target / 10
+
+    counts = Array.new(size, 0)
+    (1..size).each do |nn|
+      counter = 0
+      (nn..size - 1).step(nn).each do |ii|
+        counts[ii] += 11 * nn
+        counter += 1
+        break if counter == 50
+      end
+    end
+
+    return counts.index { _1 >= target }
+  end
+end
+
+test Day20.part1 == 665280
+test Day20.part2 == 705600 # 637560 665280 825660 928620

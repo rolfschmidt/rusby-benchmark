@@ -1,0 +1,29 @@
+class Day04 < Helper
+  def self.part1(part2 = false)
+    passwords = file.split("\n").count do |pw|
+      ps = pw.split(" ")
+      
+      ps.count == ps.uniq.count
+    end
+  end
+
+  def self.part2
+    passwords = file.split("\n").count do |pw|
+      ps = pw.split(' ').map{|p| p.split('') }
+
+      valid = true
+      ps.each_with_index do |pa, pai|
+        ps.each_with_index do |pb, pbi|
+          next if pai == pbi
+          next if pa.sort != pb.sort
+          valid = false
+        end
+      end
+      
+      valid
+    end
+  end
+end
+
+test Day04.part1 == 386
+test Day04.part2 == 208

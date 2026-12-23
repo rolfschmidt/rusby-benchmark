@@ -1,0 +1,58 @@
+class Day08 < Helper
+  def self.parse(nums)
+      cc = nums.shift
+      mc = nums.shift
+
+      childs = []
+      cc.times do
+        childs << parse(nums)
+      end
+
+      meta = []
+      mc.times do
+        meta << nums.shift
+      end
+
+      return {
+        childs: childs,
+        meta: meta,
+      }
+  end
+
+  def self.count_meta(tree)
+    result = tree[:meta].sum
+    tree[:childs].each do |c|
+      result += count_meta(c)
+    end
+    result
+  end
+
+  def self.part1
+    nums = file.split(' ').ints
+    tree = parse(nums)
+    count_meta(tree)
+  end
+
+  def self.count_index(tree)
+    result = 0
+    return tree[:meta].sum if tree[:childs].blank?
+
+    tree[:meta].each do |i|
+      child = tree[:childs][i - 1]
+      next if child.blank?
+
+      result += count_index(child)
+    end
+
+    result
+  end
+
+  def self.part2
+    nums = file.split(' ').ints
+    tree = parse(nums)
+    count_index(tree)
+  end
+end
+
+test Day08.part1 == 46781
+test Day08.part2 == 21405

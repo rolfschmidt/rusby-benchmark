@@ -1,0 +1,32 @@
+class Day13 < Helper
+  def self.reflection(map, part2 = false)
+    (1..map.size - 1).find do |bi|
+      ai    = bi - 1
+      fails = 0
+      while map.pos?(y: ai) && map.pos?(y: bi)
+        fails += map[ai].keys.count{|i| map[ai][i] != map[bi][i] } if map[ai] != map[bi]
+        ai    -= 1
+        bi    += 1
+      end
+
+      (!part2 && fails == 0) || (part2 && fails == 1)
+    end || 0
+  end
+
+  def self.part1(part2 = false)
+    file.split("\n\n").map(&:to_2d).sum do |map_h|
+      reflect_h = reflection(map_h, part2)
+      map_v     = map_h.transpose
+      reflect_v = reflection(map_v, part2)
+
+      reflect_v + (reflect_h * 100)
+    end
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day13.part1 == 41859
+test Day13.part2 == 30842

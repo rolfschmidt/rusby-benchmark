@@ -1,0 +1,15 @@
+class Day09 < Helper
+  def self.part1
+    Machine.new(file).compute
+  end
+
+  def self.part2
+    Machine.new(file, input: 2).compute
+  end
+end
+
+test Machine.new('1102,34915192,34915192,7,4,7,99,0').compute == 1219070632396864
+test Machine.new('104,1125899906842624,99').compute == 1125899906842624
+test Machine.new('109,2000,109,19,99', all: true).compute[:relative_base] == 2019
+test Day09.part1 == 3013554615 # 1091204 2030
+test Day09.part2 == 50158

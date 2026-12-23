@@ -1,0 +1,16 @@
+class Day08 < Helper
+  def self.part1
+    file.split("\n").sum do |line|
+      line.length - eval(line).length
+    end
+  end
+
+  def self.part2
+    file.split("\n").sum do |line|
+      line.dump.length - line.length
+    end
+  end
+end
+
+test Day08.part1 == 1333
+test Day08.part2 == 2046

@@ -1,0 +1,44 @@
+class Day15 < Helper
+  def self.part1
+    a, b = file.scan(/\d+/).ints
+
+    count = 0
+    40_000_000.times do
+      a *= 16807
+      b *= 48271
+
+      a %= 2147483647
+      b %= 2147483647
+
+      count += 1 if a.to_s(2)[-16..] == b.to_s(2)[-16..]
+    end
+
+    count
+  end
+
+  def self.part2
+    a, b = file.scan(/\d+/).ints
+
+    count = 0
+    5_000_000.times do
+      loop do
+        a *= 16807
+        a %= 2147483647
+        break if a % 4 == 0
+      end
+
+      loop do
+        b *= 48271
+        b %= 2147483647
+        break if b % 8 == 0
+      end
+
+      count += 1 if a.to_s(2)[-16..] == b.to_s(2)[-16..]
+    end
+
+    count
+  end
+end
+
+test Day15.part1 == 567
+test Day15.part2 == 323

@@ -1,0 +1,24 @@
+class Day02 < Helper
+  def self.part1
+    code = file.split(/,/).ints
+    code[1] = 12
+    code[2] = 2
+
+    Machine.new(code).compute[0]
+  end
+
+  def self.part2
+    code_template = file.split(/,/).ints
+    code_template.keys.combination(2) do |num1, num2|
+      code = code_template.clone
+      code[1] = num1
+      code[2] = num2
+
+      result = Machine.new(code).compute[0]
+      return "#{num1}#{num2}".to_i if result == 19690720
+    end
+  end
+end
+
+test Day02.part1 == 4484226
+test Day02.part2 == 5696

@@ -1,0 +1,31 @@
+class Day01 < Helper
+  def self.calc(part2 = false)
+    nums = file.split('').ints
+
+    step = 1
+    if part2
+      step = nums.count / 2
+    end
+
+    result = 0
+    nums.each_with_index do |a, i|
+      b = nums[(i + step) % nums.count]
+
+      next if a != b
+
+      result += a
+    end
+    result
+  end
+
+  def self.part1
+    calc
+  end
+
+  def self.part2
+    calc(true)
+  end
+end
+
+test Day01.part1 == 1228
+test Day01.part2 == 1238

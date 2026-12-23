@@ -1,0 +1,42 @@
+class Day12 < Helper
+  def self.search(value, numbers)
+    return numbers.blank? ? 1 : 0 if value.blank?
+    return value.index('#') ? 0 : 1 if numbers.blank?
+
+    key = [value, numbers]
+    @cache ||= {}
+    return @cache[key] if @cache[key]
+
+    result = 0
+    if ['.', '?'].include?(value[0])
+      result += search(value[1..], numbers)
+    end
+    if ['#', '?'].include?(value[0]) && numbers[0] <= value.size && value[0..numbers[0] - 1].exclude?('.') && value[numbers[0]] != '#'
+      result += search(value[numbers[0] + 1..], numbers[1..])
+    end
+
+    @cache[key] = result
+  end
+
+  def self.part1(part2 = false)
+    arrangements = file.split("\n").map{|line| line.split(" ") }.map do |arrangement, numbers|
+      [arrangement, numbers.ints]
+    end
+
+    arrangements.map do |arrangement, numbers|
+      if part2
+        arrangement = arrangement + ('?' + arrangement) * 4
+        numbers     = numbers * 5
+      end
+
+      search(arrangement, numbers)
+    end.sum
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day12.part1 == 7792
+test Day12.part2 == 13012052341533

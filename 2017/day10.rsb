@@ -1,0 +1,4 @@
+require 'day10'
+
+test Day10.part1 == 23874
+test Day10.part2 == 'e1a65bfb5a5ce396025fab5528c25a87'

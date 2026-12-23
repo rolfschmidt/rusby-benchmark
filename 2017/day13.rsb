@@ -1,0 +1,38 @@
+class Day13 < Helper
+  def self.part1(part2 = false)
+    map = []
+    file.split("\n").each do |line|
+      row = line.split(": ").ints
+
+      map << {
+        pos: row.first,
+        depth: row.second - 1
+      }
+    end
+
+    if part2
+      10000000.times do |start|
+        next if map.any? do |value|
+          (value[:pos] + (0 - start).abs) % (value[:depth] * 2) == 0
+        end
+
+        return start
+      end
+    else
+      return map.map do |value|
+        if value[:pos] % (value[:depth] * 2) == 0
+          value[:pos] * (value[:depth] + 1)
+        else
+          0
+        end
+      end.sum
+    end
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day13.part1 == 1632
+test Day13.part2 == 3834136

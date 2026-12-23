@@ -1,0 +1,28 @@
+class Day06 < Helper
+  def self.move(time, distance, boost)
+    step = [time, boost].min
+    time -= step
+    return time * step
+  end
+
+  def self.part1(part2 = false)
+    nums = file.split("\n").map do |line|
+      if part2
+        line.gsub(/\s+/, '').ints
+      else
+        line.ints
+      end
+    end
+
+    nums.inject(&:zip).map do |time, distance|
+      (1..time).count { |boost| move(time, distance, boost) > distance }
+    end.mul
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day06.part1 == 393120
+test Day06.part2 == 36872656

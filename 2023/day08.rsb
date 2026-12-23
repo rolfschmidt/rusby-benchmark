@@ -1,0 +1,40 @@
+class Day08 < Helper
+  def self.dirs
+    @dirs ||= begin
+      dirs, input = file.split("\n\n")
+      dirs = dirs.chars.map {|d| d == 'L' ? 1 : 2 }.cycle
+    end
+  end
+
+  def self.input
+    @input ||= begin
+      dirs, input = file.split("\n\n")
+      input = input.split("\n").map(&:words)
+    end
+  end
+
+  def self.search(start)
+    search = start
+    step   = 0
+    while !search.ends_with?('Z') do
+      @row         ||= {}
+      @row[search] ||= input.find{|v| v[0] == search }
+      search         = @row[search][dirs.next]
+      step          += 1
+    end
+    step
+  end
+
+  def self.part1(part2 = false)
+    return search('AAA') if !part2
+
+    input.select{|v| v[0].ends_with?('A') }.map {|v| search(v[0]) }.inject(&:lcm)
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day08.part1 == 12737
+test Day08.part2 == 9064949303801

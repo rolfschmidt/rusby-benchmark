@@ -1,0 +1,22 @@
+class Day01 < Helper
+  def self.fuel(mass, deep = false)
+    result = ((mass / 3) - 2).floor
+    return 0 if result < 0
+
+    result += fuel(result, deep) if deep
+    result
+  end
+
+  def self.part1
+    file.ints.sum do |mass|
+      fuel(mass, part2?)
+    end
+  end
+
+  def self.part2
+    part1
+  end
+end
+
+test Day01.part1 == 3363760
+test Day01.part2 == 5042767

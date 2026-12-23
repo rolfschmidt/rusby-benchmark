@@ -1,0 +1,16 @@
+class Day01 < Helper
+  def self.part1
+    file.chomp.chars.sum {|c| c == '(' ? 1 : -1 }
+  end
+
+  def self.part2
+    level = 0
+    file.chomp.chars.each_with_index do |c, ci|
+      level += c == '(' ? 1 : -1
+      return ci + 1 if level < 0
+    end
+  end
+end
+
+test Day01.part1 == 138
+test Day01.part2 == 1771

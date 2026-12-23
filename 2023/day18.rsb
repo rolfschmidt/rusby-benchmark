@@ -1,0 +1,39 @@
+class Day18 < Helper
+  def self.part1(part2 = false)
+    directions = file.split("\n").each_with_object([]) do |line, result|
+      dir_name = part2 ? line.tokens[2][5].to_i : line.tokens[0]
+      dir  = if dir_name == 'R' || dir_name == 0
+            right
+          elsif dir_name == 'L' || dir_name == 2
+            left
+          elsif dir_name == 'U' || dir_name == 3
+            top
+          elsif dir_name == 'D' || dir_name == 1
+            bottom
+          end
+
+      if part2
+        result << [dir, line.tokens[2][0..4].hex]
+      else
+        result << [dir, line.ints[0]]
+      end
+    end
+
+    current     = Vector.new(0, 1)
+    edges       = [current.clone]
+    directions.each do |d, t|
+      current.x += d.x * t
+      current.y += d.y * t
+      edges << current.clone
+    end
+
+    edges.poligon_area.to_i
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day18.part1 == 49897
+test Day18.part2 == 194033958221830

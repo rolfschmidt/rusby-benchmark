@@ -1,0 +1,12 @@
+class Day01 < Helper
+  def self.part1
+    file.split("\n\n").map{|e| e.split("\n").ints.sum }.max
+  end
+
+  def self.part2
+    file.split("\n\n").map{|e| e.split("\n").ints.sum }.sort.reverse[0,3].sum
+  end
+end
+
+test Day01.part1 == 72240
+test Day01.part2 == 210957

@@ -1,0 +1,34 @@
+class Day03 < Helper
+  def self.part1(part2 = false)
+    map = {
+      '^' => Vector[0, -1],
+      '>' => Vector[1, 0],
+      'v' => Vector[0, 1],
+      '<' => Vector[-1, 0],
+    }
+
+    counts = {
+      Vector[0, 0] => 1,
+    }
+    move = [Vector[0, 0]]
+    if part2
+      move << Vector[0, 0]
+      counts[ Vector[0, 0] ] += 1
+    end
+    file.chomp.chars.each_with_index do |d, di|
+      move[di % move.size] += map[d]
+
+      counts[move[di % move.size]] ||= 0
+      counts[move[di % move.size]] += 1
+    end
+
+    counts.keys.count
+  end
+
+  def self.part2
+    part1(true)
+  end
+end
+
+test Day03.part1 == 2081
+test Day03.part2 == 2341
